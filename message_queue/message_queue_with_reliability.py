@@ -30,7 +30,9 @@ class DeadLetterRecord:
 @dataclass
 class SubscriptionState:
     next_offset: int
+    # failed messages to retry
     ready_queue: deque[DeliveryRecord] = field(default_factory=deque)
+    # unacked messages
     in_flight: dict[str, DeliveryRecord] = field(default_factory=dict)
 
 
